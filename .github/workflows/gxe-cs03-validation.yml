@@ -31,6 +31,18 @@ jobs:
         run: sudo -E env "PATH=$PATH" python -m unittest discover -s tests_cs03 -v
       - name: GxE-CS-03 evidence run
         run: sudo -E env "PATH=$PATH" python scripts/run_evidence_cs03.py
+      - name: Print evidence record to the log (readable without downloading the artifact)
+        if: always()
+        run: |
+          for f in artifacts/gxe-cs03-evidence-python-*.json; do
+            echo "BEGIN-EVIDENCE-FILE $(basename "$f")"
+            cat "$f"
+            echo
+            echo "END-EVIDENCE-FILE"
+          done
+          for f in artifacts/gxe-cs03-evidence-python-*.sha256; do
+            echo "SHA256-FILE $(basename "$f"): $(cat "$f")"
+          done
       - name: Upload evidence record
         if: always()
         uses: actions/upload-artifact@v4
