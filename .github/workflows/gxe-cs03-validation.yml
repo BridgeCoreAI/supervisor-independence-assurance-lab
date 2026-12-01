@@ -30,7 +30,9 @@ jobs:
       - name: GxE-CS-03 tests
         run: sudo -E env "PATH=$PATH" python -m unittest discover -s tests_cs03 -v
       - name: GxE-CS-03 evidence run
-        run: sudo -E env "PATH=$PATH" python scripts/run_evidence_cs03.py
+        run: |
+          sudo -E env "PATH=$PATH" "GITHUB_SHA=$GITHUB_SHA" "GITHUB_RUN_ID=$GITHUB_RUN_ID" \
+            "GITHUB_RUN_ATTEMPT=$GITHUB_RUN_ATTEMPT" python scripts/run_evidence_cs03.py
       - name: Print evidence record to the log (readable without downloading the artifact)
         if: always()
         run: |

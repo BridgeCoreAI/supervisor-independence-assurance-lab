@@ -61,6 +61,7 @@ def main():
         "python": platform.python_version(), "platform": platform.platform(),
         "commit": sha, "commit_basis": sha_basis,
         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+        "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
         "os_separation": {"available": ok, "note": why},
         "summary": counts, "tests": tests, "defective_variants": variants,
     }
