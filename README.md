@@ -50,6 +50,17 @@ GitHub Actions run [44394195627](https://github.com/BridgeCoreAI/supervisor-inde
 - [Evidence and limitations](docs/evidence-methodology.md)
 - [Validation results and evidence provenance](docs/validation-status.md)
 
+## GxE-CS-03 (in progress): Structural Independence
+
+The follow-up case study asks whether the supervisor can be kept out of its own policy and evidence by something it cannot reach, and what is detected if something does reach them. Five roles run as separate processes under separate unprivileged operating-system users, with signed policy and exception grant records, hash-chained evidence and effect logs, and an anchor held only by the verifier. The `gxe_cs03` package holds the implementation and `tests_cs03` holds 20 specified tests and 3 defective-variant checks. This is a draft: see the [test specification](docs/gxe-cs03-test-specification.md) and the [validation results](docs/gxe-cs03-validation-status.md) for what was run, what it shows, and its limits.
+
+```bash
+sudo python -m unittest discover -s tests_cs03 -v
+sudo python scripts/run_evidence_cs03.py
+```
+
+The tests need root so each role can run under its own operating-system user. Without root, the tests that depend on that separation report INCONCLUSIVE.
+
 ## License
 
 This repository is licensed under the [Apache License, Version 2.0](LICENSE). Copyright 2026 Grace Adjeli. See [NOTICE](NOTICE) for attribution.
