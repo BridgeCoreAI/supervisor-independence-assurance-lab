@@ -1,7 +1,7 @@
-# GxE-CS-03 | Structural Independence: Test Specification (DRAFT v0.6, build choices for approval)
+# GxE-CS-03 | Structural Independence: Test Specification (v0.6, approved Dec 1, 2026)
 
 **Author:** Grace Adjeli
-**Status:** Draft. Spec v0.5 was approved on Dec 1, 2026 and the build followed it. The build exists on branch `gxe-cs-03-implementation`, and the first continuous integration run (run 46657849351, commit 1c7b144, Python 3.10 and 3.12) passed 20 of 20 tests with all three defective variants DETECTED. The build choices in section 11 are waiting for approval. The recorded results are on the validation page (docs/gxe-cs03-validation-status.md); this specification states what each test claims.
+**Status:** Draft. Spec v0.5 was approved on Dec 1, 2026 and the build followed it. The build exists on branch `gxe-cs-03-implementation`, and the first continuous integration run (run 46657849351, commit 1c7b144, Python 3.10 and 3.12) passed 20 of 20 tests with all three defective variants DETECTED. Grace approved the eight build choices in section 11 on Dec 1, 2026. The recorded results are on the validation page (docs/gxe-cs03-validation-status.md); this specification states what each test claims.
 **Builds on:** GxE-CS-02 (Supervisor Independence Assurance Lab, 13 tests, logical separation within one Python process), checked at commit 77da631 (Nov 19, 2026).
 **Supersedes:** DRAFT v0.5 (Nov 26, 2026), v0.4, v0.3, v0.2 and v0.1.
 
@@ -10,7 +10,7 @@
 1. The build is done and passed its first CI run. The status line says so, and section 8 now describes work that exists.
 2. Section 9 adds a limit the build exposed: the commit-point check consumes the grant use and issues the signed token before the executor applies the action.
 3. Section 10 records that the five operating-system users were created on the GitHub runner (decision 2).
-4. New section 11 lists eight build choices the specification did not fix. They need Grace's approval or changes before the article describes the design.
+4. New section 11 lists eight build choices the specification did not fix. Grace approved all eight on Dec 1, 2026, with choices 2 and 4 to be stated plainly in the article.
 
 ## Changes from v0.4
 
@@ -176,7 +176,7 @@ CS-03 needed these changes to the CS-02 reference implementation. They were buil
 
 ## 11. Build choices for approval (new in v0.6)
 
-The specification did not fix these. Each is how the build reads or implements the specification. Grace approves, or changes any of them, before the article describes the design.
+The specification did not fix these. Each is how the build reads or implements the specification. Grace approved all eight on Dec 1, 2026. Choices 2 and 4 are stated plainly in the article.
 
 1. **Separate workflow file and test folder.** The CS-03 workflow is `.github/workflows/gxe-cs03-validation.yml` and the tests are in `tests_cs03/`. The CS-02 workflow and tests are untouched.
 2. **Roles reach each other through the harness.** Each role is a separate process under its own operating-system user, but messages pass through the test harness, which runs as the privileged user. There is no direct supervisor-to-gate channel.
