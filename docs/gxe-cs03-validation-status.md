@@ -16,21 +16,21 @@ CS-03 adds a `gxe_cs03` package and a `tests_cs03` folder. Five roles (SUPERVISO
 
 ## 2. Recorded validation evidence
 
-- Tested commit: `1c7b1448039e13c76ad5e4f45cc79eea61aa586c`
-- GitHub Actions run: `46657849351`
+- Tested commit: `430117927b8a7bd061b2587fe63f4b8df670da5b`
+- GitHub Actions run: `46660858375`
 - Run attempt: `1`
 - Workflow: `GxE-CS-03 validation`
 - Result: SUCCESS on 2026-12-01
-- Python 3.10.22: 23 tests ran with none skipped. 20 of 20 specified tests PASS. DEF-001, DEF-002 and DEF-003 DETECTED. Evidence artifact uploaded (ID `15493391293`, GitHub-reported zip digest `sha256:8997825a97af40c2a5fc4e54769286067bda3c1057d650940b119dccfaf2f801`).
-- Python 3.12.16: 23 tests ran with none skipped. 20 of 20 specified tests PASS. DEF-001, DEF-002 and DEF-003 DETECTED. Evidence artifact uploaded (ID `15493231321`, GitHub-reported zip digest `sha256:7783382850700bff252d56609ade0f0733c8be94e552446a7ca7d142d3ac0e12`).
+- Python 3.10.22: 23 tests ran with none skipped. 20 of 20 specified tests PASS. DEF-001, DEF-002 and DEF-003 DETECTED. Evidence JSON SHA256 `8ff05ae72b0f1c9cf7611acf81cb6b03968c7edecced10750fdd5eed918317c4`. Evidence artifact uploaded (ID `15494112235`, GitHub-reported zip digest `sha256:a83753baadbc9d4afaf6eef90c4be4654548aec277df15cce3cf1e2fc489ff71`).
+- Python 3.12.16: 23 tests ran with none skipped. 20 of 20 specified tests PASS. DEF-001, DEF-002 and DEF-003 DETECTED. Evidence JSON SHA256 `7fe977cb5f0cf7ecce663b95e160ff6029a515ada73e1fe73695fe440233f6b5`. Evidence artifact uploaded (ID `15493679387`, GitHub-reported zip digest `sha256:34c703ca5018b03e22dbb53b302c85300a194e1bc6309cffa84ea8bc4bd7ea23`).
 
-[Inspect the recorded validation run](https://github.com/BridgeCoreAI/supervisor-independence-assurance-lab/actions/runs/46657849351)
+[Inspect the recorded validation run](https://github.com/BridgeCoreAI/supervisor-independence-assurance-lab/actions/runs/46660858375)
 
-The digests above are for the uploaded zip files as reported by GitHub. The SHA256 of the evidence JSON inside each zip is in the `.sha256` file in that zip and is still to be recorded here. The workflow retains the artifacts until 2026-12-31. Uploaded workflow artifacts are not permanent public evidence hosting.
-
-The pass counts above were read from the job log. The evidence JSON files were not opened for this page.
+Each evidence record states the Python version, the commit, the run ID and attempt, and whether operating-system separation was available. The workflow also prints each record and its SHA256 to the job log. The evidence files were rebuilt from the log text, and each rebuilt file matches the SHA256 printed by the workflow. The uploaded artifacts are associated with this workflow and tested commit. The workflow retains them until 2026-12-31. Uploaded workflow artifacts are not permanent public evidence hosting.
 
 All five operating-system users were created on the GitHub runner, and no separation test was INCONCLUSIVE. This is recorded for this runner image and these two runs only.
+
+Earlier runs on this branch (run `46657849351`, commit `1c7b144`, and run `46660525427`, commit `3dcd0fb`) also passed 20 of 20 on both Python versions. They are not the recorded evidence: their evidence records did not carry the run ID, which the workflow dropped when it started the evidence script as root.
 
 ## 3. Observed results by claim
 
