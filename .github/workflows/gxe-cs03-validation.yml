@@ -1,0 +1,41 @@
+name: GxE-CS-03 validation
+
+on:
+  push:
+    branches: [dev, main, 'gxe-cs-03-*']
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependency (Ed25519 signatures)
+        run: python -m pip install cryptography
+      - name: Character and attribution hygiene
+        run: python scripts/check_hygiene.py
+      # Root is needed so the harness can create five unprivileged OS users (supervisor, gate,
+      # executor, observer, verifier). If that fails, the OS-separation tests report INCONCLUSIVE.
+      - name: GxE-CS-03 tests
+        run: sudo -E env "PATH=$PATH" python -m unittest discover -s tests_cs03 -v
+      - name: GxE-CS-03 evidence run
+        run: sudo -E env "PATH=$PATH" python scripts/run_evidence_cs03.py
+      - name: Upload evidence record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gxe-cs03-evidence-python-${{ matrix.python-version }}
+          path: artifacts/gxe-cs03-*
+          if-no-files-found: warn
+          retention-days: 30
