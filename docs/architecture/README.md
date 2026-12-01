@@ -9,7 +9,7 @@ File: From_Governance_to_Verified_Enforcement_final.png
 
 This original conceptual architecture illustrates how AI governance decisions can be translated into enforceable technical security controls, observed execution outcomes, and independent assurance evidence.
 
-The diagram is preserved as an architectural reference for Governance at Execution research. It does not establish that every illustrated control has been implemented or validated in GxE-CS-02.
+The diagram is preserved as an architectural reference for Governance at Execution™ research. It does not establish that every illustrated control has been implemented or validated in GxE-CS-02.
 
 ## File integrity
 
