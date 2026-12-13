@@ -10,7 +10,7 @@ FORBIDDEN = {
 }
 BAD_FOOTERS = ("Co-" + "authored-by:", "Generated" + " by ")
 errors = []
-for folder in [".", "docs", "src", "tests", "scripts", ".github"]:
+for folder in [".", "docs", "src", "tests", "tests_cs03", "scripts", ".github"]:
     for path in ([ROOT / "README.md"] if folder == "." else (ROOT / folder).rglob("*")):
         if not path.is_file() or "__pycache__" in path.parts:
             continue
