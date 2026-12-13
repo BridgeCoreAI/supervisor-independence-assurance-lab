@@ -102,6 +102,8 @@ The check-to-commit window is not shown to be atomic. The tests that pause execu
 
 In this build the roles pass messages through the test harness, which runs as the privileged user and also plays the privileged out-of-band actor in the tamper tests. There is no direct channel between roles. The status cache in AUT-005 has no timed expiry inside the test.
 
+Queued or retried work after a denial. The tests show that a denied or aborted request leaves the protected state and the execution count unchanged. They do not show that nothing is waiting to run. The lab has no queue, outbox or retry path, so a denied request is not stored anywhere for later delivery. The signed commit token carries no expiry, and the executor does not re-check the policy or the grant when it applies the token. This series does not test either point.
+
 Distributed components, external tools and compromised interfaces remain open challenges from CS-02.
 
 **Governance is not what is defined. It is what is enforced at execution.**
